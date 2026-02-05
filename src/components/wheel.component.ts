@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="relative w-full max-w-[500px] aspect-square mx-auto">
+    <div class="relative w-full h-full aspect-square mx-auto">
       <!-- Pointer -->
       <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 md:-translate-y-4 z-20 w-6 h-9 md:w-8 md:h-12 pointer-events-none filter drop-shadow-lg">
         <div class="w-0 h-0 border-l-[12px] md:border-l-[16px] border-l-transparent border-r-[12px] md:border-r-[16px] border-r-transparent border-t-[24px] md:border-t-[32px] border-t-red-600"></div>
@@ -153,13 +153,13 @@ export class WheelComponent {
     // Logic giống hệt JS mẫu:
     const startAngle = this.currentAngle;
     
-    // JS Mẫu: const spinTime = 4000;
-    // Ta dùng 5000 để khớp nhạc, hiệu ứng vẫn y hệt
-    const spinTime = 5000; 
+    // THAY ĐỔI: Tăng thời gian quay lên 15000ms (15 giây)
+    const spinTime = 15000; 
     
     // JS Mẫu: targetAngle = angle + Math.random() * 360 + 360 * 5;
     const randomAngle = Math.random() * 360;
-    const extraSpins = 360 * 5; 
+    // Tăng số vòng quay phụ lên (ví dụ 15 vòng) để phù hợp với 15s, tránh bị quay chậm rì rì
+    const extraSpins = 360 * 15; 
     const targetAngle = startAngle + extraSpins + randomAngle;
 
     const startTime = performance.now();
